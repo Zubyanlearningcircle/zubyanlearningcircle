@@ -77,30 +77,5 @@
         <footer>©  Zubyan Learning Circle</footer>
     </div>
 </div>
-
-<script>
-    const razorpayPaymentLink = "we are the wrong people";
-    const paymentButton = document.getElementById("payment-button");
-    const paymentMessage = document.getElementById("payment-message");
-
-    if (razorpayPaymentLink) {
-        try {
-            const paymentUrl = new URL(razorpayPaymentLink);
-            if (paymentUrl.protocol === "https:" && paymentUrl.hostname === "rzp.io") {
-                paymentButton.href = paymentUrl.href;
-                paymentButton.target = "_blank";
-                paymentButton.rel = "noopener noreferrer";
-                paymentButton.removeAttribute("aria-disabled");
-                paymentButton.removeAttribute("tabindex");
-                paymentMessage.textContent = "You will be redirected to Razorpay to complete your payment.";
-            } else {
-                paymentMessage.textContent = "The payment link is invalid. Add a secure Razorpay payment link.";
-            }
-        } catch {
-            paymentMessage.textContent = "The payment link is invalid. Add a secure Razorpay payment link.";
-        }
-    }
-</script>
-
 </body>
 </html>
