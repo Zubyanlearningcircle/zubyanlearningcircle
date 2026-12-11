@@ -15,6 +15,7 @@
             <nav>
                 <a href="#about">About</a>
                 <a href="#courses">Courses</a>
+                <a href="#payments">Pay fees</a>
                 <a href="#news">News</a>
                 <a href="#contact">Contact</a>
                 <a href="https://forms.gle/kT7CJ6Pdt9Q72Kx78">Sign Up</a>
@@ -61,6 +62,13 @@
             </ul>
         </section>
 
+        <section id="payments" class="payment-section">
+            <h2>Pay course fees</h2>
+            <p>Pay securely through Razorpay. The current charge and payment options are shown on the payment page.</p>
+            <a id="payment-button" class="payment-button" aria-disabled="true" tabindex="-1">Pay with Razorpay</a>
+            <p id="payment-message" class="payment-message" role="status">Online payments are not set up yet.</p>
+        </section>
+
         <section id="contact">
             <h2>Contact</h2>
             <p>Email: <a href="mailto:zubyanlearningcircle@gmail.com">zubyanlearningcircle@gmail.com</a></p>
@@ -69,6 +77,30 @@
         <footer>©  Zubyan Learning Circle</footer>
     </div>
 </div>
+
+<script>
+    const razorpayPaymentLink = "";
+    const paymentButton = document.getElementById("payment-button");
+    const paymentMessage = document.getElementById("payment-message");
+
+    if (razorpayPaymentLink) {
+        try {
+            const paymentUrl = new URL(razorpayPaymentLink);
+            if (paymentUrl.protocol === "https:" && paymentUrl.hostname === "rzp.io") {
+                paymentButton.href = paymentUrl.href;
+                paymentButton.target = "_blank";
+                paymentButton.rel = "noopener noreferrer";
+                paymentButton.removeAttribute("aria-disabled");
+                paymentButton.removeAttribute("tabindex");
+                paymentMessage.textContent = "You will be redirected to Razorpay to complete your payment.";
+            } else {
+                paymentMessage.textContent = "The payment link is invalid. Add a secure Razorpay payment link.";
+            }
+        } catch {
+            paymentMessage.textContent = "The payment link is invalid. Add a secure Razorpay payment link.";
+        }
+    }
+</script>
 
 </body>
 </html>

@@ -62,6 +62,10 @@ nav a:hover{ transform:translateY(-2px); opacity:1 }
 .hero{ padding:20px 0; display:flex; align-items:center; gap:18px }
 button{ background:linear-gradient(90deg,var(--accent-1),var(--accent-2)); color:white; border:none; padding:12px 18px; border-radius:10px; cursor:pointer; font-weight:600; box-shadow:0 6px 18px rgba(255,107,107,0.18) }
 button:hover{ transform:translateY(-2px); box-shadow:0 12px 30px rgba(80,150,150,0.12) }
+.payment-section{ background:var(--paper); padding:22px; margin:22px 0; border-radius:12px; box-shadow:0 6px 20px rgba(85,98,112,0.06); border-left:6px solid var(--accent-2) }
+.payment-button{ display:inline-block; background:linear-gradient(90deg,var(--accent-1),var(--accent-2)); color:white; padding:12px 18px; border-radius:10px; font-weight:600 }
+.payment-button[aria-disabled="true"]{ opacity:.6; cursor:not-allowed }
+.payment-message{ color:var(--muted); font-size:14px }
 .article{
   max-width:900px;
   margin:20px auto 40px auto;
